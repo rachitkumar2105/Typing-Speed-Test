@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Typing Speed Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Typing Speed Test</h1>
+        
+        <div class="stats">
+            <div class="stat" id="timer-container">
+                <span class="stat-label">Time</span>
+                <span id="timer">1:00</span>
+            </div>
+            <div class="stat" id="wpm-container" style="display: none;">
+                <span class="stat-label">Speed</span>
+                <span id="wpm">0</span> <span class="stat-unit">WPM</span>
+            </div>
+            <div class="stat" id="accuracy-container" style="display: none;">
+                <span class="stat-label">Accuracy</span>
+                <span id="accuracy">0</span><span>%</span>
+            </div>
+        </div>
+        
+        <div id="text-display" class="text-display">
+            <p id="text-to-type">Loading text...</p>
+        </div>
+        
+        <textarea 
+            id="text-input" 
+            class="text-input" 
+            placeholder="Click 'Start Test' and begin typing here..." 
+            disabled
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+        ></textarea>
+        
+        <div class="buttons">
+            <button id="start-btn" class="btn">
+                <i class="fas fa-play" style="margin-right: 8px;"></i> Start Test
+            </button>
+            <button id="reset-btn" class="btn">
+                <i class="fas fa-redo" style="margin-right: 8px;"></i> Reset
+            </button>
+        </div>
+        
+        <div id="results" class="results" style="display: none;">
+            <h2>Test Complete!</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-value" id="final-wpm">0</div>
+                    <div class="result-label">Words Per Minute</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="final-accuracy">0%</div>
+                    <div class="result-label">Accuracy</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="total-errors">0</div>
+                    <div class="result-label">Errors</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="resultsChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
